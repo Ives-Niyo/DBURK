@@ -1,0 +1,144 @@
+﻿@page
+@model IndexModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My First ASP.NET Core Website</title>
+
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f2f2f2;
+                text-align: center;
+                padding-top: 100px;
+            }
+
+            h1 {
+                font-size: 45px;
+            }
+
+            p {
+                font-size: 20px;
+            }
+
+            button {
+                padding: 12px 25px;
+                font-size: 18px;
+                cursor: pointer;
+            }
+    </style>
+</head>
+
+<body>
+
+    <h1>Hello, ASP.NET Core!</h1>
+
+    <p>This is my first webpage using Razor Pages.</p>
+
+    
+    <form method="post">
+        <button type="submit">Click Me</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <p>@Model.Message</p>
+    }
+    <script>
+
+                            function ShowMessage(){ alert("Hello,You can Click on the Button.")}
+                        // first the code finds the slider box on the page.then it sets up three "memory slots"(variables)
+                        const slider = document.querySelector('.slider-container');
+                        //isDown is simple true/false switch.is the user currently holding their mouse button doing(it starts as false)?
+                        let isDown = false;
+                        //this will remember exactly where the mouse was horizontally when the user first clicked
+                        let startX;
+                        // this will remember how far the slider was already scrolled before the user starts dragging
+                        let scrollLeft;
+
+                        // when user presses their mouse button down on the slider(mousedown)
+                        slider.addEventListener('mousedown', (e) => {
+                            isDown = true;//the switch flips on.the code now knows,"the user is grabbing the content."
+                            //startX it calculates exactly where the mouse clicked relative to the slider box and saves it.(this prevent the slider from snapping or jumping when you first grab it)
+                            startX = e.pageX - slider.offsetLeft;
+                            //scrollLeft it saves the current scroll position so it knows where to start the drag from.
+                            scrollLeft = slider.scrollLeft;
+                        });
+                        // the drag should stop in two situations
+                        slider.addEventListener('mouseleave', () => { // the user dragged their mouse outside the boundary of the slider box it both cases,it flips the isDown switch back to false,telling the code to stop dragging.to avoid the slider drag mouse all the way off the page
+
+                            isDown = false;
+                        });
+
+                        slider.addEventListener('mouseup', () => { // the user let go of the mouse button
+                            isDown = false;
+                        });
+
+                        slider.addEventListener('mousemove', (e) => {
+                            if (!isDown) return; // if user just moving their mouse over the slider without holding the button down,the code stop immediatly.it only runs if the user is actively dragging.to prevent slider to scroll automatically anytime you move mouse over it,even if i didn't click it.
+                            e.preventDefault();//this stops the browser from doing its default behaviors.for example,if they are images inside the slider,normally dragging an image makes the browser try to drag the image to a new tab.this stops that from happening.
+                            const x = e.pageX - slider.offsetLeft;//finds exactly the mouse is right now.
+                            const walk = (x - startX) * 1.5; // calculates the distance traveled.it takes the current mouse position(x).substracts the starting position(startX),and multiplies by 1.5.
+                                                             // why 1.5?if you move mouse 10pexels,the slider moves 15 pixels.it makes it feel snappier.so the slider can move
+                            slider.scrollLeft = scrollLeft - walk;//finally it actually moves the scrollbar.it takes the original starting position and moves it backward by the amount you "walked."
+                        });
+
+
+                        //for split button
+                        const components = document.querySelectorAll('.control-component');
+
+            components.forEach(item => {
+              const trigger = item.querySelector('.control-trigger');
+              // Store the original text so we don't lose it,to save into its memory because once we start opening panels and hiding text,we need backup copy of what the text it supposed to say for later
+              const originalTooltip = trigger.getAttribute('data-tooltip');
+
+              trigger.addEventListener('click', (event) => {
+                event.stopPropagation();
+
+                // Close other panels
+                components.forEach(otherItem => {
+                  if (otherItem !== item) {
+                    otherItem.classList.remove('is-open');
+                    // Restore tooltip text to closed items,so grab the tooltip text and puts it back onto the button so the hover tooltip works again
+                    const otherTrigger = otherItem.querySelector('.control-trigger');
+                    otherTrigger.setAttribute('data-tooltip', otherTrigger.getAttribute('data-original') || ''); // Using"|| ''"is a safety net to say,if there is no text,just set it to an empty string so the code doesn't crash
+                  }
+                });
+
+                // Toggle active state on current item,that means if isOpen remove it,if is not open add it,like OFF AND ON
+                const isOpen = item.classList.toggle('is-open');//When a user clicks an element,this line adds(or removes) a CSS Class called is-open.this usually handles the visual animation.
+
+                if (isOpen) {//this checks if the class was just added(meaning the user is opening the menu,not closing it).it only runs the next steps if the menu is opening.
+                  // means if is open save the data-tooltip into data-original and originaltooltip,again mean if is opened it backs up the tooltip text into data-tooltip.then it removes data-tooltip completely,why?if you hover your mouse over the button while the panel is open,you don't want the little black text box popping up
+                  //if it closed:it grabs the backup text and puts it back on the button so hover works again
+                  trigger.setAttribute('data-original', originalTooltip);//This saves the original data(likely or a URL)into a storage spot on HTML element called data-original.
+                  //so because we save the data-tooltip now remove it,so we show content data
+                  trigger.removeAttribute('data-tooltip');
+                } else {
+                  // Restore string when closed ,if it just closed it goes back to the storage locker,to grabs the text from data-tooltip
+                  trigger.setAttribute('data-tooltip', originalTooltip);
+                }
+              });
+            });
+
+            // Reset tooltips instantly if user clicks completely away on the webpage body background
+            document.addEventListener('click', () => {
+              components.forEach(item => {
+                item.classList.remove('is-open');
+                const trigger = item.querySelector('.control-trigger');
+                if (trigger.getAttribute('data-original')) {
+                  trigger.setAttribute('data-tooltip', trigger.getAttribute('data-original'));
+                }
+              });
+            });
+
+
+    </script>
+
+   
+</body>
+</html>

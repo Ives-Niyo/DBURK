@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DBURK</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DBURK.styles.css" asp-append-version="true" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+   <div class="site-main" id="siteMain">
+    <!-- ===================================================== -->
+    <!-- MAIN HEADER -->
+    <!-- ===================================================== -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <!-- LOGO -->
+            <a class="site-logo" asp-page="/Index">
+                TASKEARNINGS
+            </a>
+
+            <!-- MAIN NAVIGATION -->
+            <nav class="main-nav">
+
+                <!-- HOME -->
+                <a asp-page="/Index">
+                    Home
+                </a>
+
+                <!-- SPORTS DROPDOWN -->
+                <div class="sports-dropdown">
+
+                    <a class="sports-dropdown-button" href="#">
+                        Sports
+                    </a>
+
+                    <div class="sports-dropdown-menu">
+
+                        <a asp-page="/UFC">
+                            Paris sur l'UFC
+                        </a>
+
+                        <a asp-page="/Nationalteam">
+                            Pariez sur Votre Équipe Nationale
+                        </a>
+
+                        <a asp-page="/GrandTournaments">
+                            Pariez sur les Grands Tournois
+                        </a>
+
+                        <a asp-page="/LongTerm">
+                            Paris à long-terme
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- LIVE -->
+                <a asp-page="/Live">
+                    Live
+                </a>
+
+                <!-- PROMO -->
+                <a asp-page="/Promo">
+                    Promo
+                </a>
+
+            </nav>
+
+            <!-- LOGIN / REGISTER -->
+            <div class="header-actions">
+
+                <button class="login-button" type="button">
+                    Se connecter
+                </button>
+
+                <button class="register-button" type="button">
+                    Inscription
+                </button>
+
+            </div>
+
+            <!-- SETTINGS AND LANGUAGE CONTROLS -->
+            <div class="header-controls-wrapper unified-header-margin">
+
+                <!-- SETTINGS BUTTON AND PANEL -->
+                <div class="control-component" id="settingsWrapper">
+
+                    <div class="control-trigger" data-tooltip="Settings">
+                        <span class="icon-gear">⚙️</span>
+                        <span class="arrow-indicator">˅</span>
+                    </div>
+
+                    <div class="dropdown-panel settings-panel">
+
+                        <div class="panel-section">
+                            <label class="section-title">ODDS FORMAT</label>
+
+                            <select class="custom-select">
+                                <option>Decimal (2.2)</option>
+                                <option>US (+120)</option>
+                            </select>
+                        </div>
+
+                        <div class="panel-section">
+                            <label class="section-title">OTHER</label>
+
+                            <label class="checkbox-row">
+                                <input type="checkbox" checked />
+                                LIVE accumulator of the day
+                            </label>
+
+                            <label class="checkbox-row">
+                                <input type="checkbox" checked />
+                                Accumulator Of The Day
+                            </label>
+                        </div>
+
+                        <button class="save-btn" type="button">
+                            SAVE
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LANGUAGE AND TIME-ZONE BUTTON AND PANEL -->
+                <div class="control-component language-dropdown" id="languageWrapper">
+
+                    <div class="control-trigger language-button"
+                         data-tooltip="Language and time zone">
+
+                        <div class="language-main">
+
+                            <img src="/images/flags/Burundi.png"
+                                 asp-append-version="true"
+                                 alt="Burundi"
+                                 class="flag-img" />
+
+                            <span class="header-text-display">
+                                FR / 20:51
+                            </span>
+
+                        </div>
+
+                        <div class="language-arrow arrow-indicator">
+                            ˅
+                        </div>
+
+                    </div>
+
+                    <div class="dropdown-panel language-panel">
+
+                        <!-- TABS -->
+                        <div class="language-tabs">
+
+                            <button class="language-tab active"
+                                    type="button"
+                                    data-tab="languages">
+                                Langue
+                            </button>
+
+                            <button class="language-tab"
+                                    type="button"
+                                    data-tab="timezone">
+                                Fuseau horaire
+                            </button>
+
+                        </div>
+
+                        <!-- LANGUAGE CONTENT -->
+                        <div class="language-content">
+
+                            <div class="tab-content active" id="languages">
+
+                                <div class="language-option">
+
+                                    <img src="/images/flags/uk.png"
+                                         alt="United Kingdom"
+                                         class="flag-img" />
+
+                                    <span class="language-code">EN</span>
+
+                                    <span class="language-name">
+                                        English
+                                    </span>
+
+                                </div>
+
+                                <div class="language-option">
+
+                                    <img src="/images/flags/Burundi.png"
+                                         alt="Burundi"
+                                         class="flag-img" />
+
+                                    <span class="language-code">FR</span>
+
+                                    <span class="language-name">
+                                        Français
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- TIME-ZONE CONTENT -->
+                            <div class="tab-content" id="timezone">
+
+                                <div class="timezone-option">
+                                    GMT +00:00
+                                </div>
+
+                                <div class="timezone-option">
+                                    GMT +01:00
+                                </div>
+
+                                <div class="timezone-option">
+                                    GMT +02:00
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ===================================================== -->
+    <!-- SECOND CATEGORY BAR -->
+    <!-- ===================================================== -->
+
+    <nav class="category-bar">
+
+        <div class="category-container">
+
+            <a class="category-item active" asp-page="/Events">
+                Top Events
+            </a>
+
+            <a class="category-item" asp-page="/Match">
+                Avant Match
+            </a>
+
+            <a class="category-item" asp-page="/Direct">
+                En Direct
+            </a>
+
+            <a class="category-item" asp-page="/Cricket">
+                Cricket
+            </a>
+
+            <a class="category-item" asp-page="/Cybersport">
+                Cybersport
+            </a>
+
+            
+
+        </div>
+
+    </nav>
+
+
+    <!-- ===================================================== -->
+    <!-- LIVE MATCH SLIDER -->
+    <!-- HIDDEN ONLY ON THE PROMO PAGE -->
+    <!-- ===================================================== -->
+    @if (ViewContext.RouteData.Values["page"]?.ToString() != "/Promo" && ViewContext.RouteData.Values["page"]?.ToString() !="/Live")
+    {
+        <div class="bg-dark">
+
+            <div class="slider-container">
+
+                @foreach (var match in Model.LiveMatches)
+                {
+                    <div class="match-card">
+
+                        <!-- LEAGUE AND LIVE STATUS -->
+                        <div class="card-header-row">
+
+                            <span class="league-name">
+                                ⚽ @match.League
+                            </span>
+
+                            <span class="live-badge">
+                                EN DIRECT
+                            </span>
+
+                        </div>
+
+                        <!-- FIRST TEAM -->
+                        <div class="team-row">
+                            <span>@match.Team1</span>
+                            <span>@match.Score1</span>
+                        </div>
+
+                        <!-- SECOND TEAM -->
+                        <div class="team-row">
+                            <span>@match.Team2</span>
+                            <span>@match.Score2</span>
+                        </div>
+
+                        <!-- MATCH TIMER -->
+                        <div class="match-timer">
+                            @match.MatchTime
+                        </div>
+
+                        <!-- BETTING ODDS -->
+                        <div class="odds-row">
+
+                            <div class="odd-box">
+                                <span class="odd-label">V1</span>
+                                <span class="odd-value">@match.OddV1</span>
+                            </div>
+
+                            <div class="odd-box">
+                                <span class="odd-label">X</span>
+                                <span class="odd-value">@match.OddX</span>
+                            </div>
+
+                            <div class="odd-box">
+                                <span class="odd-label">V2</span>
+                                <span class="odd-value">@match.OddV2</span>
+                            </div>
+
+                            <div class="extra-markets">
+                                @match.ExtraMarkets
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+
+    <!-- ===================================================== -->
+    <!-- PAGE CONTENT -->
+    <!-- Promo.cshtml renders the promotional image carousel -->
+    <!-- ===================================================== -->
+
+    <div class="container">
+
+        <main role="main" class="pb-3">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+
+    <footer class="border-top footer text-muted">
+
+        <div class="container">
+
+            &copy; 2026 - TASKEARNINGS -
+
+            <a asp-area="" asp-page="/Privacy">
+                Privacy
+            </a>
+
+        </div>
+
+    </footer>
+
+    
+    <!-- RIGHT-SIDE REGISTRATION PANEL -->
+    
+
+    
+    </div><!-- End site-main -->
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar" id="rightSidebar">
+
+        <!-- Always-visible narrow toolbar -->
+        <div class="sidebar-rail">
+
+            <button type="button"
+                    id="toggleRegistrationPanel"
+                    class="sidebar-collapse"
+                    aria-expanded="false"
+                    aria-controls="registrationContent"
+                    title="Afficher ou masquer le bloc">
+                ‹
+            </button>
+
+            <button type="button" class="sidebar-rail-button">
+                INSCRIPTION
+            </button>
+
+            <button type="button" class="sidebar-rail-button">
+                Coupon de pari
+            </button>
+
+            <button type="button" class="sidebar-rail-button">
+                ✦
+            </button>
+
+            <button type="button" class="sidebar-rail-button">
+                ▤
+            </button>
+
+        </div>
+
+        <!-- Expandable registration panel -->
+        <div class="sidebar-expanded" id="registrationContent">
+
+            <button type="button"
+                    id="hideRegistrationPanel"
+                    class="sidebar-hide-button">
+                Masquer le bloc »
+            </button>
+
+            <div class="registration-content">
+
+                <h3>INSCRIPTION</h3>
+
+                <div class="registration-method">
+                    <span>▯ Par téléphone</span>
+                </div>
+
+                <form id="registrationForm">
+
+                    <div class="registration-phone">
+                        <span class="country-code">🇧🇮 +257</span>
+                        <input type="tel"
+                               name="phone"
+                               placeholder="12 34 56 78"
+                               aria-label="Numéro de téléphone"
+                               required>
+                    </div>
+
+                    <select name="currency" aria-label="Devise">
+                        <option value="BIF">Franc burundais (BIF)</option>
+                        <option value="USD">Dollar américain (USD)</option>
+                    </select>
+
+                    <input type="text"
+                           name="firstName"
+                           placeholder="Prénom*"
+                           aria-label="Prénom"
+                           required>
+
+                    <input type="text"
+                           name="lastName"
+                           placeholder="Votre nom*"
+                           aria-label="Nom"
+                           required>
+
+                    <button type="submit" class="registration-submit">
+                        S'INSCRIRE
+                    </button>
+
+                    <p class="registration-terms">
+                        En appuyant sur ce bouton, vous confirmez avoir lu
+                        et accepté les Conditions générales et la Politique
+                        de confidentialité.
+                    </p>
+
+                </form>
+
+            </div>
+        </div>
+
+    </aside>
+ </div><!-- End app-shell -->
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ===================================================== -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Existing site.js: dropdowns, tabs, and promo carousel -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

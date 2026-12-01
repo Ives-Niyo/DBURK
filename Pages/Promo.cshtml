@@ -1,0 +1,56 @@
+﻿@page
+@model DBURK.Pages.PromoModel
+@{
+    ViewData["Title"] = "Promo";
+}
+
+<div class="promo-carousel" id="promoCarousel">
+
+    <div class="promo-slides">
+
+        <div class="promo-slide active">
+            <img src="/images/banners/banner1.jpg"
+                 alt="First promotional banner">
+        </div>
+
+        <div class="promo-slide">
+            <img src="/images/banners/banner2.jpg"
+                 alt="Second promotional banner">
+        </div>
+
+        <div class="promo-slide">
+            <img src="/images/banners/banner3.jpg"
+                 alt="Third promotional banner">
+        </div>
+
+    </div>
+
+    <button class="promo-arrow promo-prev"
+            type="button"
+            aria-label="Previous slide">
+        &#10094;
+    </button>
+
+    <button class="promo-arrow promo-next"
+            type="button"
+            aria-label="Next slide">
+        &#10095;
+    </button>
+
+    <div class="promo-dots">
+
+        <button class="promo-dot active"
+                type="button"
+                aria-label="Show slide 1"></button>
+
+        <button class="promo-dot"
+                type="button"
+                aria-label="Show slide 2"></button>
+
+        <button class="promo-dot"
+                type="button"
+                aria-label="Show slide 3"></button>
+
+    </div>
+
+</div>
